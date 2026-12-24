@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Convertitore File Bisesi Gianluca — Converti file gratis nel tuo browser</title>
-<meta name="description" content="Convertitore File Bisesi Gianluca: converti immagini, PDF, documenti, audio e archivi gratis e senza registrazione. I file non lasciano mai il tuo dispositivo: la conversione avviene nel tuo browser.">
+<meta name="description" content="Convertitore File Bisesi Gianluca: converti immagini, PDF, documenti, audio e archivi gratis nel tuo browser. Basta la registrazione gratuita con email verificata. I file non lasciano mai il tuo dispositivo: la conversione avviene nel tuo browser.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f4e79">
 <link rel="stylesheet" href="style.css">
@@ -14,10 +14,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Convertitore File Bisesi Gianluca — Converti file gratis nel tuo browser">
-<meta property="og:description" content="Immagini, PDF, documenti, audio e archivi: converti tutto gratis, senza registrazione e senza caricare i file su nessun server.">
+<meta property="og:description" content="Immagini, PDF, documenti, audio e archivi: converti tutto gratis, con la semplice registrazione gratuita con email verificata e senza caricare i file su nessun server.">
 <meta property="og:url" content="https://vetrinaoccasioni.github.io/convertitore-file/">
 <meta property="og:image" content="https://vetrinaoccasioni.github.io/convertitore-file/logo.webp">
 <meta name="twitter:card" content="summary_large_image">
+<script src="firebase-config.js"></script>
+<script src="otp-config.js"></script>
 </head>
 <body>
 <header>
@@ -28,6 +30,7 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
     </ul>
   </nav>
 </header>
@@ -44,10 +47,23 @@
 
 <main>
   <h1>Converti i tuoi file in pochi tocchi</h1>
-  <p>Benvenuto sul <strong>Convertitore File Bisesi Gianluca</strong>: carichi uno o più file, scegli il formato di arrivo dal menu a tendina e scarichi il risultato. Funziona con <strong>immagini, PDF, documenti, testi, audio e archivi ZIP</strong>. È gratuito e non serve registrarsi.</p>
+  <p>Benvenuto sul <strong>Convertitore File Bisesi Gianluca</strong>: carichi uno o più file, scegli il formato di arrivo dal menu a tendina e scarichi il risultato. Funziona con <strong>immagini, PDF, documenti, testi, audio e archivi ZIP</strong>. È <strong>gratuito</strong>: per usarlo serve solo la registrazione gratuita con email verificata.</p>
+
+  <p class="banner-gratuito">GRATUITO — serve solo la registrazione gratuita con email verificata</p>
 
   <p class="avviso-privacy-conv">🔒 I tuoi file non lasciano mai il tuo dispositivo: la conversione avviene qui, nel tuo browser.</p>
 
+  <div id="blocco-registrazione" class="blocco-registrazione">
+    <p class="blocco-titolo">È GRATIS: registrati con la tua email, confermala e converti subito i tuoi file</p>
+    <p>Crea il tuo account gratuito (è lo stesso di tutti i nostri siti), conferma l'email di verifica e il convertitore si sblocca subito. Niente costi, niente abbonamenti.</p>
+    <p id="blocco-extra" class="nota" style="display:none"></p>
+    <p>
+      <a class="pulsante btn-scegli" href="account.html">Registrati gratis</a>
+      <a class="pulsante pulsante-secondario" href="account.html">Accedi</a>
+    </p>
+  </div>
+
+  <div id="area-convertitore" style="display:none">
   <div id="zona-drop" class="zona-drop">
     <p class="grande">Trascina qui i tuoi file</p>
     <p>oppure</p>
@@ -85,19 +101,24 @@
       <button type="button" id="btn-zip-tutto" class="pulsante" hidden>⬇️ Scarica tutto (.zip)</button>
     </div>
   </div>
+  </div><!-- /area-convertitore -->
 
   <h2>Come funziona</h2>
   <div class="passaggi">
     <div class="passaggio">
       <span class="numero">1</span>
-      <p><strong>Carica i file</strong> trascinandoli nel riquadro qui sopra oppure con il pulsante «Scegli i file».</p>
+      <p><strong>Registrati gratis</strong> con la tua email e confermala con la verifica: è l'unica cosa che serve, il convertitore è gratuito.</p>
     </div>
     <div class="passaggio">
       <span class="numero">2</span>
-      <p><strong>Scegli il formato</strong> dal menu a tendina accanto a ogni file: il menu propone solo i formati possibili per quel tipo di file.</p>
+      <p><strong>Carica i file</strong> trascinandoli nel riquadro qui sopra oppure con il pulsante «Scegli i file».</p>
     </div>
     <div class="passaggio">
       <span class="numero">3</span>
+      <p><strong>Scegli il formato</strong> dal menu a tendina accanto a ogni file: il menu propone solo i formati possibili per quel tipo di file.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">4</span>
       <p><strong>Converti e scarica</strong>: ogni risultato si può scaricare e, se è un formato stampabile, anche stampare direttamente.</p>
     </div>
   </div>
@@ -188,6 +209,7 @@
 <a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
 <a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
 <a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
 <a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
@@ -201,6 +223,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script src="convertitore.js"></script>
+<script type="module" src="auth.js"></script>
+<script type="module" src="gate.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {

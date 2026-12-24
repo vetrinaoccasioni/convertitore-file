@@ -1,13 +1,19 @@
 // Service worker Convertitore File Bisesi Gianluca — cache leggera per avvio rapido dell'app installata.
-// Nota: le librerie di conversione arrivano da CDN esterni e non vengono messe in cache qui.
-var CACHE = "convertitore-file-v1";
+// Nota: le librerie di conversione e i moduli Firebase arrivano da CDN esterni e non vengono messi in cache qui.
+var CACHE = "convertitore-file-v2";
 var PAGINE = [
   "./",
   "./index.html",
+  "./account.html",
   "./privacy.html",
   "./style.css",
   "./convertitore.js",
   "./installa-app.js",
+  "./firebase-config.js",
+  "./otp-config.js",
+  "./auth.js",
+  "./otp.js",
+  "./gate.js",
   "./manifest.webmanifest",
   "./logo.webp",
   "./icon-192.png",
