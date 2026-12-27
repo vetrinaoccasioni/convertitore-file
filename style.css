@@ -370,3 +370,9 @@ ul,ol{list-style-position:inside}
 
 .auth-msg.ok { background: #e6f4ea; color: #1e6b34; border: 1px solid #1e6b34; }
 .auth-msg.errore { background: #fdecea; color: #a1271b; border: 1px solid #a1271b; }
+
+/* Regola ferrea 27/12/2026: dentro l'app installata (standalone) si vede SOLO il materiale dell'app:
+   niente pillole, biglietto, striscia rete, riquadro tester o banner promozionali. Da browser resta tutto. */
+@media (display-mode: standalone) {
+  .bp-pill, .bp-pop, .gbv-box, .rete-strip, .tst-box, .gbv-promo, .installa-app, .banner-gratuito { display: none !important; }
+}
